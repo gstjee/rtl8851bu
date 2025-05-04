@@ -16,9 +16,24 @@ This repository hosts a modified and updated version of the Realtek RTL8851BU Wi
 - **CPU Architectures:** x86, ARM, MIPS
 
 ## Installation
-The [`rtl8851bu-dkms-git`](https://aur.archlinux.org/packages/rtl8851bu-dkms-git) package, which utilizes DKMS, is available for Arch Linux users and its derivatives.
 
-Alternatively, you can choose to build and install the kernel modules manually by running (`make && make install`).
+### DKMS install:
+- Recommended as it:
+	- generate module in same format as target kernel's modules(ie. rtl8851bu.ko.zst instead of rtl8851.ko) and smaller than ```make```.
+	- more efficient.
+	- requires almost zero intervention by user after any kernel update, unless there is any conflicting changes in newer kernel source.
+```bash
+sudo dkms install .
+```
+
+### Manually install:
+- You have to do all ```make``` steps again after any kernel update.
+```bash
+make clean
+make
+sudo make install
+```
+
 
 ## Contributing
 Contributions are welcome! If you're using a different Linux distribution or kernel version, feel free to test and submit patches to improve compatibility. Please open an issue or pull request with your findings and fixes.
